@@ -2,6 +2,11 @@
 
 - The field under validation must be a valid, non-relative date.
 
+### time 
+
+- The field under validation must be a valid, non-relative time. (02:19 or 14:17)
+
+
 ### date_equals:date
 
 - The field under validation must be equal to the given date.
