@@ -1,5 +1,6 @@
-# Welcome to the elx validation wiki!
-### Validator 
+# Welcome to the elx validation!
+
+### How To use
 
 example_data = %{
 
@@ -11,11 +12,11 @@ example_data = %{
 rules = [
 
      %{
-        field: "first_name",  --> field name
+        field: "first_name",   
 
-        as: "first name", --> field name in response message
+        as: "first name", 
 
-        validate: ["required", "string", "max:128"].  --> validation roles
+        validate: ["required", "string", "max:128"].
 
       },
  ]
