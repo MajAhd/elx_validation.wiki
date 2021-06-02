@@ -1,7 +1,14 @@
 # Welcome to the elx validation wiki!
 ### Validator 
 
-validation = [
+example_data = %{
+
+    first_name: "Majid"
+
+}
+
+
+rules = [
 
      %{
         field: "first_name",  --> field name
@@ -17,3 +24,5 @@ validation = [
 - field : The Field name that need to validate
 - as :  its optional and use for response error
 - validate : list of rules and validations
+
+ElxValidation.make(example_data ,  rules)
