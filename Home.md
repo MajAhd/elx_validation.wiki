@@ -26,3 +26,19 @@ rules = [
 - validate : list of rules and validations
 
 ElxValidation.make(example_data ,  rules)
+
+if it has error:
+     
+    %{errors: [
+       name: ["Error Message" , "Error Message"]
+      ], 
+      failed: true
+    }
+
+Or if it hasnt error :
+     
+     %{errors: [], failed: false}
+
+
+
+
