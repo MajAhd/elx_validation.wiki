@@ -4,6 +4,33 @@
   the following conditions are true:
     - The value is null.
     - The value is an empty string.
-    - The value is an empty array or empty Countable object.
-    - The value is an uploaded file with no path.
 
+Example 
+
+data = %{ first_name: "Majid" }
+
+
+rules = [
+      %{
+        field: "name",
+        validate: ["required"]
+      }
+    ]
+
+- rules defined by "name" but data defined by "first name"
+- it returns error:  "The name is not exist"
+
+
+
+data = %{ name: "" }
+
+
+rules = [
+      %{
+        field: "name",
+        validate: ["required"]
+      }
+    ]
+
+- rules defined "required" so null , empty string not excepted
+- it returns error:  "The name field is required."
