@@ -14,3 +14,6 @@ validation = [
  ]
 
 ***
+- field : The Field name that need to validate
+- as :  its optional and use for response error
+- validate : list of rules and validations
