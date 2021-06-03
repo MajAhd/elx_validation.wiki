@@ -3,6 +3,37 @@
 - The field under validation must be a string. If you would like to allow the field to also be null, you should assign
   the nullable rule to the field.
 
+data = %{ 
+
+     user_name1: "john_007",
+
+     user_name2: 1879,   ---> return error 
+
+   }
+
+rules = [
+
+      %{
+
+        field: "user_name1",
+
+        validate: ["string"]
+
+      },
+
+     %{
+
+        field: "user_name2",
+
+        validate: ["string"]
+
+      }
+
+    ]
+
+
+***
+
 ### alpha
 
 - The field under validation must be entirely alphabetic characters.
@@ -34,6 +65,9 @@ rules = [
       }
 
     ]
+
+
+***
 
 ### starts_with:foo,bar,...
 
