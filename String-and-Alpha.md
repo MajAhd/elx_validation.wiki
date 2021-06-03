@@ -7,6 +7,34 @@
 
 - The field under validation must be entirely alphabetic characters.
 
+data = %{ 
+
+     p1: "John Doe",
+
+     p1: "James 007",   ---> return error 
+
+   }
+
+rules = [
+
+      %{
+
+        field: "p1",
+
+        validate: ["alpha"]
+
+      },
+
+     %{
+
+        field: "p2",
+
+        validate: ["alpha"]
+
+      }
+
+    ]
+
 ### starts_with:foo,bar,...
 
 - The field under validation must start with one of the given values.
