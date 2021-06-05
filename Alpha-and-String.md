@@ -107,3 +107,31 @@ rules = [
 
 - The field under validation must end with the given values
 
+ data = %{
+
+      end_code: "other_stringG123",
+
+      end_code2: "other_string". ---> return error
+
+    }
+
+
+rules = [
+
+      %{
+
+        field: "end_code",
+
+        validate: ["end_with:G123"]
+
+      },
+
+      %{
+
+        field: "end_code2",
+
+        validate: ["end_with:Me32"]
+
+      }
+
+]
