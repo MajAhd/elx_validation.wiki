@@ -3,9 +3,13 @@
 - The field under validation must be numeric.
 
  data = %{
+
        number1: 2121,
+
        number2: "2121"  ----> return error    
+
     }
+
 
 rules = [
 
