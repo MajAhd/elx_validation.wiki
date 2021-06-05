@@ -69,11 +69,41 @@ rules = [
 
 ***
 
-### starts_with:foo,bar,...
+### start_with:foo
 
-- The field under validation must start with one of the given values.
+- The field under validation must start with the given values.
 
-### ends_with:foo,bar,...
+ data = %{
 
-- The field under validation must end with one of the given values
+      start_code: "G123other_string",
+
+      start_code2: "other_string". ---> return error
+
+    }
+
+
+rules = [
+
+      %{
+
+        field: "start_code",
+
+        validate: ["start_with:G123"]
+
+      },
+
+      %{
+
+        field: "start_code2",
+
+        validate: ["start_with:Me32"]
+
+      }
+
+]
+
+
+### end_with:foo
+
+- The field under validation must end with the given values
 
