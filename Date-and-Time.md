@@ -95,3 +95,61 @@ rules = [
 
 - The field under validation must be a value preceding or equal to the given date.
 
+data = %{
+
+      eq_bd: "1990-04-17",   ---> == "1990-04-17"
+
+      after_bd: "1990-04-20",  ---> > "1990-04-17"
+
+      after_equal_bd: "1990-04-18", ---> >= "1990-04-17"
+
+      before_bd: "1990-04-16",  ---> < "1990-04-17"
+
+      before_equal_bd: "1990-04-17",  ---> <= "1990-04-17"
+}
+
+
+rules = [
+
+      %{
+
+        field: "eq_bd",
+
+        validate: ["date_equals:1990-04-17"]
+
+      },
+
+      %{
+
+        field: "after_bd",
+
+        validate: ["after:1990-04-17"]
+
+      },
+
+      %{
+
+        field: "after_equal_bd",
+
+        validate: ["after_or_equal:1990-04-17"]
+
+      },
+
+      %{
+
+        field: "before_bd",
+
+        validate: ["before:1990-04-17"]
+
+      },
+
+      %{
+
+        field: "before_equal_bd",
+
+        validate: ["before_or_equal:1990-04-17"]
+
+      }
+
+]
+
