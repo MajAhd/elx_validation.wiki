@@ -1,19 +1,83 @@
 ### date
 
 - The field under validation must be a valid, non-relative date.
+   - "2020-06-26"
 
 ### time 
 
-- The field under validation must be a valid, non-relative time. (02:19 or 14:17)
+- The field under validation must be a valid, non-relative time.
+- am / pm is optional
+   - "20:13"
+   - "01:02"
+   - "02:40am"
+   - "05:20pm"
+
+### datetime
+
+- The field under validation must be a valid datetime identifier
+   - "2020-06-26 12:20"
+
+
+### timezone
+
+- The field under validation must be a valid timezone identifier
+    - "+04:30"
+    - "-01:30"
+
+data = %{
+
+      birthdate: "1990-04-17",
+
+      start_time: "13:30",
+
+      expired: "2020-06-28 12:20",
+
+      my_zone: "+04:30"
+
+}
+
+rules = [
+
+      %{
+
+        field: "birthdate",
+
+        validate: ["date"]
+
+      },
+
+      %{
+
+        field: "start_time",
+
+        validate: ["time"]
+
+      },
+
+      %{
+
+        field: "expired",
+
+        validate: ["datetime"]
+
+      },
+
+      %{
+
+        field: "my_zone",
+
+        validate: ["timezone"]
+
+      },
+
+]
+
 
 
 ### date_equals:date
 
 - The field under validation must be equal to the given date.
 
-### timezone
-
-- The field under validation must be a valid timezone identifier
 
 ### after:date
 
