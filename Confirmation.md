@@ -4,6 +4,7 @@
   validation is password, a matching password_confirmation field must be present in the input.
 
 data = %{
+
       password: "123456",
 
       password_confirmation: "123456",
