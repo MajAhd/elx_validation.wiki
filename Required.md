@@ -7,29 +7,48 @@
 
 Example 
 
-data = %{ first_name: "Majid" }
+data = %{ 
+      
+        first_name: "Majid"
+
+ }
 
 
 rules = [
+
       %{
+
         field: "name",
+
         validate: ["required"]
+
       }
+
     ]
+
 
 - rules defined by "name" but data defined by "first name"
 - it returns error:  "The name is not exist"
 
 
 
-data = %{ name: "" }
+data = %{
+
+      name: "" 
+
+}
 
 
 rules = [
+
       %{
+
         field: "name",
+
         validate: ["required"]
+
       }
+
     ]
 
 - rules defined "required" so null , empty string not excepted
