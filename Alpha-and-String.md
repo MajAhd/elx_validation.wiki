@@ -6,8 +6,7 @@
 data = %{ 
      user_name1: "john_007",
      user_name2: 1879,   ---> return error 
-   }
-
+}
 rules = [
       %{
         field: "user_name1",
