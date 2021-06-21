@@ -14,7 +14,7 @@ data = %{
 
 rules = [
       %{
-        field: "name",
+        field: "first_name",
         validate: ["required"]
       }
     ]
@@ -38,3 +38,52 @@ rules = [
 ***
 - rules defined "required" so null , empty string not excepted
 - it returns error:  "The name field is required."
+***
+# these sections are Under Develop 
+
+### Required If
+
+required_if:anotherfield
+
+The field under validation must be present and not empty if the anotherfield field exist and has any value.
+
+```
+data = %{    
+    first_name: "Majid", 
+    last_name: "Ahmadi" ---> if first_name exist and has value last_name field is required
+ }
+
+rules = [
+      %{
+        field: "first_name",
+        validate: ["nullable", "string" , "max:50"]
+      },
+     %{
+        field: "last_name",
+        validate: ["required_if:first_name"]
+      }
+    ]
+```
+
+### Required Unless
+
+required_unless:anotherfield
+The field under validation must be present and not empty unless the anotherfield field not exist or has null or empty value.
+
+```
+data = %{    
+    email: "email@example.com", 
+    phone: "+123456789" ---> if email not exist or has null or "" value the phone field is required
+ }
+
+rules = [
+      %{
+        field: "email",
+        validate: ["nullable" , "email"]
+      },
+     %{
+        field: "phone",
+        validate: ["required_unless:email"]
+      }
+    ]
+```
