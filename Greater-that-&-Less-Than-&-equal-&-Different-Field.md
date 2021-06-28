@@ -30,7 +30,7 @@
 ```
  data = %{ 
      num_diff: 234 --> not be 233
-     str_diff: "MQZVD --> not be "ABCD"
+     str_diff: "MQZVD" --> not be "ABCD"
  }
 
 rules = [
