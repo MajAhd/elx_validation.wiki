@@ -39,13 +39,11 @@ rules = [
 - rules defined "required" so null , empty string not excepted
 - it returns error:  "The name field is required."
 ***
-# these sections are Under Develop 
-
+ 
 ### Required If
 
 required_if:anotherfield
-
-The field under validation must be present and not empty if the anotherfield field exist and has any value.
+  The field under validation must be present and not empty if the anotherfield field is exist and equal to any value.
 
 ```
 data = %{    
@@ -68,7 +66,7 @@ rules = [
 ### Required Unless
 
 required_unless:anotherfield
-The field under validation must be present and not empty unless the anotherfield field not exist or has null or empty value.
+The field under validation must be present and not empty unless the anotherfield is Not Exist or be null or empty or "" value.
 
 ```
 data = %{    
