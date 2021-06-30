@@ -5,11 +5,9 @@
     - The value is null.
     - The value is an empty string.
 
-Example 
-
 ```
 data = %{    
-        first_name: "Majid"
+     first_name: "Majid"
  }
 
 rules = [
@@ -85,3 +83,61 @@ rules = [
       }
     ]
 ```
+
+### required_with:foo,bar,...
+    - The field under validation must be present and not empty only if any of the other specified fields are present and not empty.
+
+```
+
+  data = %{
+       first_name: "John",
+       last_name: "doe", --> required if first_name defined and has any value
+       full_name: "required_with:first_name,last_name" -->required if first_name,last_name is exist or not empty
+  }
+
+ rules = [
+      %{
+        field: "first_name",
+        validate: ["required"]
+      },
+     %{
+        field: "last_name",
+        validate: ["required_if:first_name"]
+      },
+      %{
+        field: "full_name",
+        validate: ["required_with:first_name,last_name"]
+      }
+    ]
+
+```
+
+### required_without:foo,bar,...
+    -The field under validation must be present and not empty only when any of the other specified fields are empty or not present.
+ 
+
+```
+
+  data = %{
+       first_name: "John",
+       last_name: "doe", --> required if first_name defined and has any value
+       full_name: "required_without:first_name,last_name" -->required if first_name,last_name is/are not exist or empty
+  }
+
+ rules = [
+      %{
+        field: "first_name",
+        validate: ["required"]
+      },
+     %{
+        field: "last_name",
+        validate: ["required_if:first_name"]
+      },
+      %{
+        field: "full_name",
+        validate: ["required_with:first_name,last_name"]
+      }
+    ]
+
+```
+
