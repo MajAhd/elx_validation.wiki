@@ -146,9 +146,18 @@ if you use required if , unless ,with and without validator validates all rules 
       }
     ]
 ```
+the logic is :
+
+if first_name has value then last_name is required 
+
+if first_name hasn't value then last_name is not required
+
 in case first_name does not exist or null last_name is not necessary but alpha and min and max validation still works.
+
 the solution is add nullable validation for last_name it'll be optional filed until required_if conditions be true.
-attention if last_name has value the validations alpha , min , max validate the value. 
+
+attention if last_name has value the validations alpha , min , max still validates the value. 
+
 ```
     data = %{
       last_name: "" --> now alpha , min and max validate if required_if be true it means if first_name exist and has value other validations rules (alpha , min , max) will be works
