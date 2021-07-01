@@ -146,19 +146,15 @@ if you use required if , unless ,with and without validator validates all rules 
       }
     ]
 ```
-in case first_name does not exist or null last_name is not necessary but alpha and min and max validation still works. the solution is add nullable validation for last_name it'll be optional filed until required_if conditions be true.
- 
+in case first_name does not exist or null last_name is not necessary but alpha and min and max validation still works.
+the solution is add nullable validation for last_name it'll be optional filed until required_if conditions be true.
+attention if last_name has value the validations alpha , min , max validate the value. 
 ```
     data = %{
-      first_name: "John",
-      last_name: "doe" --> now alpha , min and max validate if required_if be true
+      last_name: "" --> now alpha , min and max validate if required_if be true it means if first_name exist and has value other validations rules (alpha , min , max) will be works
     }
 
     rules = [
-      %{
-        field: "first_name",
-        validate: ["nullable", "alpha", "min:3", "max:10"]
-      },
       %{
         field: "last_name",
         validate: ["required_if:first_name" , "nullable", "alpha", "min:3", "max:10"] --> nullable added
