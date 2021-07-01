@@ -31,7 +31,8 @@
   #### rules defined "required" so null , empty string not excepted
   #### it returns error:  "The name field is required."
   ***
-  ### Required If
+ 
+### Required If
      - required_if:anotherfield
        - The field under validation must be present and not empty if the anotherfield field is exist and equal to any value.
 
@@ -125,3 +126,42 @@
       }
     ]
   ```
+### notice 
+if you use required if , unless ,with and without validator validates all rules that you set 
+
+```
+    data = %{
+      first_name: "John",
+      last_name: "doe" --> alpha , min and max will validate
+    }
+
+    rules = [
+      %{
+        field: "first_name",
+        validate: ["nullable", "alpha", "min:3", "max:10"]
+      },
+      %{
+        field: "last_name",
+        validate: ["required_if:first_name" , "alpha", "min:3", "max:10"]
+      }
+    ]
+```
+in case first_name does not exist or null last_name is not necessary but alpha and min and max validation still works. the solution is add nullable validation for last_name it'll be optional filed until required_if conditions be true.
+ 
+```
+    data = %{
+      first_name: "John",
+      last_name: "doe" --> now alpha , min and max validate if required_if be true
+    }
+
+    rules = [
+      %{
+        field: "first_name",
+        validate: ["nullable", "alpha", "min:3", "max:10"]
+      },
+      %{
+        field: "last_name",
+        validate: ["required_if:first_name" , "nullable", "alpha", "min:3", "max:10"] --> nullable added
+      }
+    ]
+```
