@@ -82,7 +82,7 @@
   data = %{
        first_name: "John",
        last_name: "doe", --> required if first_name defined and has any value
-       full_name: "required_with:first_name,last_name" -->required if first_name,last_name is exist or not empty
+       full_name: "John Doe" -->required if first_name,last_name is exist or not empty
   }
   rules = [
       %{
