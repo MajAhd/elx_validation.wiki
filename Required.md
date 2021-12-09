@@ -53,7 +53,8 @@
     ]
   ```
   ***
-  ### Required Unless
+
+### Required Unless
   - required_unless:anotherfield
      - The field under validation must be present and not empty unless the anotherfield is Not Exist or be null or empty or "" value.
 
@@ -74,7 +75,8 @@
     ]
   ```
   ***
-  ### Required with
+
+### Required with
   - required_with:foo,bar,...
     - The field under validation must be present and not empty only if any of the other specified fields are present and not empty.
 
@@ -100,7 +102,8 @@
     ]
   ```
   ***
-  ### Required Without
+
+### Required Without
   - required_without:foo,bar,...
     - The field under validation must be present and not empty only when any of the other specified fields are empty or not present.
 
