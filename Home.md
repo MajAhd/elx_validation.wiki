@@ -22,7 +22,7 @@ rules = [
 ElxValidation.make(example_data ,  rules)
 
 if it has error:
-```
+```elixir
 %{
   errors: [
      name: ["Error Message" , "Error Message"]
@@ -31,7 +31,7 @@ if it has error:
 }
 ```
 Or if it hasnt error :
-```    
+```elixir    
 %{
    errors: [], 
    failed: false
