@@ -2,7 +2,7 @@
 
 ### How To use
 
-```
+```elixir
 example_data = %{
     first_name: "Majid"
 }
