@@ -27,7 +27,7 @@
   Strings and numerics are evaluated using the same conventions as the size rule.
 
 ### examples 
-```
+```elixir
  data = %{ 
      num_diff: 234 --> not be 233
      str_diff: "MQZVD" --> not be "ABCD"
@@ -46,7 +46,7 @@ rules = [
 ```
 ***
 
-```
+```elixir
  data = %{ 
      num_eq: 100,  --> must be 100
      str_eq: "abcd" --> must be "abcd"
