@@ -64,7 +64,7 @@ rules = [
 ]
 ```
 ***
-```
+```elixir
  data = %{ 
      num_gt: 101,  --> greater than 100 
      num_gte: 200,   --> greater than or equal 200 
@@ -92,7 +92,7 @@ rules = [
 ]
 ```
 ***
-```
+```elixir
 data = %{  
    num_lt: 99, --> less than 100
    num_lte: 199, --> less than or equal 200
