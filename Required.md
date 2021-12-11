@@ -4,7 +4,7 @@
     - The value is null.
     - The value is an empty string.
 
-  ```
+  ```elixir
   data = %{
      first_name: "Majid"
   }
@@ -17,7 +17,7 @@
   ```
   #### rules defined by "name" but data defined by "first name"
   #### it returns error:  "The name is not exist"
-  ```
+  ```elixir
   data = %{
       name: ""
   }
@@ -36,7 +36,7 @@
      - required_if:anotherfield
        - The field under validation must be present and not empty if the anotherfield field is exist and equal to any value.
 
-  ```
+  ```elixir
   data = %{
     first_name: "Majid",
     last_name: "Ahmadi" ---> if first_name exist and has value last_name field is required
@@ -58,7 +58,7 @@
   - required_unless:anotherfield
      - The field under validation must be present and not empty unless the anotherfield is Not Exist or be null or empty or "" value.
 
-  ```
+  ```elixir
   data = %{
     email: "email@example.com",
     phone: "+123456789" ---> if email not exist or has null or "" value the phone field is required
@@ -80,7 +80,7 @@
   - required_with:foo,bar,...
     - The field under validation must be present and not empty only if any of the other specified fields are present and not empty.
 
-  ```
+  ```elixir
   data = %{
        first_name: "John",
        last_name: "doe", --> required if first_name defined and has any value
@@ -107,7 +107,7 @@
   - required_without:foo,bar,...
     - The field under validation must be present and not empty only when any of the other specified fields are empty or not present.
 
-  ```
+  ```elixir
   data = %{
        first_name: "",
        last_name: "", 
@@ -132,7 +132,7 @@
 ### notice 
 if you use required if , unless ,with and without validator validates all rules that you set 
 
-```
+```elixir
     data = %{
       first_name: "John",
       last_name: "doe" --> alpha , min and max will validate
