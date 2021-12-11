@@ -19,7 +19,7 @@
 - The field under validation must be an IPv6 address.
 
 ***
-```
+```elixir
 data = %{
       email: "example@gmail.com",
       url: "http://google.com",
