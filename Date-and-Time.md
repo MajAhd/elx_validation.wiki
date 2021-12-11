@@ -24,7 +24,7 @@
     - "+04:30"
     - "-01:30"
 
-```
+```elixir
 data = %{
       birthdate: "1990-04-17",
       start_time: "13:30",
@@ -73,7 +73,7 @@ rules = [
 ### before_or_equal:date
 
 - The field under validation must be a value preceding or equal to the given date.
-```
+```elixir
 data = %{
       eq_bd: "1990-04-17",   ---> == "1990-04-17"
       after_bd: "1990-04-20",  ---> > "1990-04-17"
