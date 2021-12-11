@@ -5,7 +5,7 @@
 ### not_in:foo,bar,...
 
 - The field under validation must not be included in the given list of values.
-```
+```elixir
  data = %{
       country: "italy",
       grade: "a",
