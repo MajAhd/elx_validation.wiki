@@ -2,7 +2,7 @@
 
 - The field under validation may be null.
 
-```
+```elixir
  data = %{
       optional_name: "majid",
 }
