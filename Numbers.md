@@ -2,7 +2,7 @@
 
 - The field under validation must be numeric.
 
-```
+```elixir
  data = %{
        number1: 2121,
        number2: "2121"  ----> return error    
@@ -23,7 +23,7 @@ rules = [
 ### digits:value
 
 - The field under validation must be numeric and must have an exact length of value.
-```
+```elixir
  data = %{
       age1: 12,
       age2: 9  ---> return error min 2 digit required
